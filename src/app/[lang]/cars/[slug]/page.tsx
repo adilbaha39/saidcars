@@ -117,7 +117,7 @@ export default function VehiclePage({ params }: { params: { lang: string; slug: 
                 <CircleChecks items={content.features} className="mt-5" />
               </div>
               <div className="relative aspect-[4/3] overflow-hidden rounded-xl">
-                <Img src="/images/hero/marrakech.svg" alt="" fill sizes="(min-width:1024px) 30vw, 100vw" className="object-cover" />
+                <Img src="/images/hero/saidcars-marrakech.webp" alt="" fill sizes="(min-width:1024px) 30vw, 100vw" className="object-cover" />
               </div>
               <div>
                 <h2 className="text-xl font-bold">{dict.why.title}</h2>
