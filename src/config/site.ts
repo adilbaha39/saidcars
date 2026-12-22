@@ -6,7 +6,7 @@ const env = (v: string | undefined, fallback: string) => (v && v.trim() ? v.trim
 
 export const siteConfig = {
   name: 'SAIDCARS',
-  url: env(process.env.NEXT_PUBLIC_SITE_URL, 'https://saidcars.com').replace(/\/$/, ''),
+  url: env(process.env.NEXT_PUBLIC_SITE_URL, 'https://www.saidcars.com').replace(/\/$/, ''),
   /** WhatsApp number (same as the Google Business Profile number). Override via NEXT_PUBLIC_WHATSAPP_NUMBER. */
   whatsappNumber: env(process.env.NEXT_PUBLIC_WHATSAPP_NUMBER, '212725950908').replace(/\D/g, ''),
   /** Phone number as displayed. Override via NEXT_PUBLIC_PHONE_DISPLAY. */
