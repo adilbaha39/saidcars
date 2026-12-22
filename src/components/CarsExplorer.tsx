@@ -37,15 +37,15 @@ function Radio({ name, checked, onChange, label }: { name: string; checked: bool
 }
 
 export function CarsExplorer({ vehicles, locale, labels, copy, waEmptyHref, waLabel }: Props) {
-  const prices = vehicles.map((v) => v.dailyPrice);
-  const lo = Math.floor(Math.min(...prices) / 50) * 50;
-  const hi = Math.ceil(Math.max(...prices) / 50) * 50;
+  // The price slider moves between the distinct prices (not a linear range), so one very expensive car does not squash the others.
+  const steps = useMemo(() => Array.from(new Set(vehicles.map((v) => v.dailyPrice))).sort((a, b) => a - b), [vehicles]);
+  const last = Math.max(steps.length - 1, 1);
 
   const [cat, setCat] = useState<Cat>('all');
   const [trans, setTrans] = useState<Trans>('all');
   const [fuel, setFuel] = useState<FuelF>('all');
-  const [min, setMin] = useState(lo);
-  const [max, setMax] = useState(hi);
+  const [min, setMin] = useState(0);
+  const [max, setMax] = useState(last);
   const [q, setQ] = useState('');
   const [sort, setSort] = useState<Sort>('popular');
   const [view, setView] = useState<'grid' | 'list'>('grid');
@@ -65,7 +65,7 @@ export function CarsExplorer({ vehicles, locale, labels, copy, waEmptyHref, waLa
         (cat === 'all' || v.category === cat) &&
         (trans === 'all' || v.transmission === trans) &&
         (fuel === 'all' || v.fuel === fuel) &&
-        v.dailyPrice >= min && v.dailyPrice <= max &&
+        v.dailyPrice >= steps[min] && v.dailyPrice <= steps[Math.min(max, steps.length - 1)] &&
         (!term || v.name.toLowerCase().includes(term)),
     );
     const sorted = [...list];
@@ -74,11 +74,11 @@ export function CarsExplorer({ vehicles, locale, labels, copy, waEmptyHref, waLa
     else if (sort === 'name') sorted.sort((a, b) => a.name.localeCompare(b.name, locale));
     else sorted.sort((a, b) => a.popularity - b.popularity);
     return sorted;
-  }, [vehicles, cat, trans, fuel, min, max, q, sort, locale]);
+  }, [vehicles, steps, cat, trans, fuel, min, max, q, sort, locale]);
 
-  const reset = () => { setCat('all'); setTrans('all'); setFuel('all'); setMin(lo); setMax(hi); setQ(''); };
+  const reset = () => { setCat('all'); setTrans('all'); setFuel('all'); setMin(0); setMax(last); setQ(''); };
   const apply = () => { setOpen(false); resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
-  const pct = (n: number) => ((n - lo) / (hi - lo || 1)) * 100;
+  const pct = (i: number) => (i / last) * 100;
   const h = 'mt-5 border-t border-line pt-4 text-sm font-bold';
 
   const filters = (
@@ -113,12 +113,12 @@ export function CarsExplorer({ vehicles, locale, labels, copy, waEmptyHref, waLa
           <div className="range-dual">
             <div className="absolute inset-x-0 top-1/2 h-1 -translate-y-1/2 rounded bg-line" />
             <div className="absolute top-1/2 h-1 -translate-y-1/2 rounded bg-ink" style={{ left: `${pct(min)}%`, width: `${pct(max) - pct(min)}%` }} />
-            <input type="range" min={lo} max={hi} step={50} value={min} aria-label={`${copy.price} min`} onChange={(e) => setMin(Math.min(Number(e.target.value), max - 50))} />
-            <input type="range" min={lo} max={hi} step={50} value={max} aria-label={`${copy.price} max`} onChange={(e) => setMax(Math.max(Number(e.target.value), min + 50))} />
+            <input type="range" min={0} max={last} step={1} value={min} aria-label={`${copy.price} min`} onChange={(e) => setMin(Math.min(Number(e.target.value), max - 1))} />
+            <input type="range" min={0} max={last} step={1} value={max} aria-label={`${copy.price} max`} onChange={(e) => setMax(Math.max(Number(e.target.value), min + 1))} />
           </div>
           <div className="mt-3 flex justify-between text-xs font-medium">
-            <span>{formatNumber(min, locale)} {labels.currency}</span>
-            <span>{formatNumber(max, locale)} {labels.currency}</span>
+            <span>{formatNumber(steps[min], locale)} {labels.currency}</span>
+            <span>{formatNumber(steps[Math.min(max, steps.length - 1)], locale)} {labels.currency}</span>
           </div>
         </div>
       </fieldset>

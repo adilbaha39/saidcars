@@ -27,9 +27,9 @@ export function VehicleCard({ v, locale, labels, variant = 'details', badge, lay
 
   return (
     <article className={`card overflow-hidden shadow-sm ${layout === 'list' ? 'sm:flex' : 'flex flex-col'}`}>
-      <div className={`relative bg-soft ${layout === 'list' ? 'aspect-[16/10] sm:aspect-auto sm:w-[320px] sm:shrink-0' : 'aspect-[16/10]'}`}>
+      <div className={`relative bg-white ${layout === 'list' ? 'aspect-[16/10] sm:aspect-auto sm:w-[320px] sm:shrink-0' : 'aspect-[16/10]'}`}>
         <Link href={href} aria-label={v.name} tabIndex={-1}>
-          <Img src={v.image} alt={alt} fill sizes="(min-width:1024px) 300px, (min-width:640px) 45vw, 100vw" className="object-cover" priority={priority} />
+          <Img src={v.image} alt={alt} fill sizes="(min-width:1024px) 300px, (min-width:640px) 45vw, 100vw" className="object-contain p-1" priority={priority} />
         </Link>
         <span className="absolute start-3 top-3 rounded-full bg-white px-3 py-1 text-[11px] font-semibold shadow-sm">{badge ?? catLabel}</span>
         <div className="absolute end-3 top-3">

@@ -17,8 +17,8 @@ export function Gallery({ images, alts, prev, next, thumbLabels }: Props) {
 
   return (
     <div onKeyDown={(e) => { if (e.key === 'ArrowLeft') go(document.dir === 'rtl' ? 1 : -1); if (e.key === 'ArrowRight') go(document.dir === 'rtl' ? -1 : 1); }}>
-      <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-soft">
-        <Img key={images[i] + i} src={images[i]} alt={alts[i]} fill priority sizes="(min-width:1024px) 640px, 100vw" className="object-cover" />
+      <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-line bg-white">
+        <Img key={images[i] + i} src={images[i]} alt={alts[i]} fill priority sizes="(min-width:1024px) 640px, 100vw" className="object-contain" />
         {images.length > 1 && (
           <>
             <button type="button" onClick={() => go(-1)} aria-label={prev} className="absolute start-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white shadow"><ChevronLeft className="h-5 w-5 rtl:rotate-180" /></button>
@@ -31,7 +31,7 @@ export function Gallery({ images, alts, prev, next, thumbLabels }: Props) {
           {images.map((src, idx) => (
             <li key={src + idx}>
               <button type="button" onClick={() => setI(idx)} aria-label={thumbLabels[idx]} aria-current={idx === i} className={`relative block aspect-[4/3] w-full overflow-hidden rounded-md border-2 ${idx === i ? 'border-ink' : 'border-transparent'}`}>
-                <Img src={src} alt="" fill sizes="120px" className="object-cover" />
+                <Img src={src} alt="" fill sizes="120px" className="bg-white object-contain" />
               </button>
             </li>
           ))}

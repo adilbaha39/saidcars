@@ -6,7 +6,9 @@ import { buildMetadata } from '@/lib/seo';
 import { localePath } from '@/lib/format';
 import { makeLabels } from '@/lib/labels';
 import { getByCategory, getFeatured } from '@/lib/vehicles';
+
 import { Hero } from '@/components/Hero';
+import { heroImageFor } from '@/lib/hero';
 import { InlineChecks } from '@/components/CheckList';
 import { SearchBar } from '@/components/SearchBar';
 import { SectionTitle } from '@/components/SectionTitle';
@@ -28,15 +30,15 @@ export default function HomePage({ params }: { params: { lang: string } }) {
   const p = (x: string) => localePath(locale, x);
 
   const tiles = [
-    { href: p('economy-cars'), ...h.tiles.economy, img: '/images/vehicles/placeholder-light.svg' },
-    { href: p('luxury-cars'), ...h.tiles.luxury, img: '/images/vehicles/placeholder-1.svg' },
+    { href: p('economy-cars'), ...h.tiles.economy, img: [...getByCategory('economy')].sort((a, b) => a.dailyPrice - b.dailyPrice)[0].images[0] },
+    { href: p('luxury-cars'), ...h.tiles.luxury, img: getByCategory('luxury')[0].images[0] },
     { href: p('tourist-transport'), ...h.tiles.tourist, img: '/images/vehicles/placeholder-van.svg' },
-    { href: p('cars'), ...h.tiles.all, img: '/images/vehicles/placeholder-3.svg' },
+    { href: p('cars'), ...h.tiles.all, img: '/images/hero/saidcars-fleet.webp' },
   ];
 
   return (
     <>
-      <Hero image="/images/hero/hero-black.svg" imageAlt="Location voiture Marrakech – SAIDCARS" className="lg:min-h-[420px]">
+      <Hero image={heroImageFor(locale)} imageAlt="Location voiture Marrakech – SAIDCARS" className="lg:min-h-[420px]">
         <p className="flex items-center gap-2 text-sm font-semibold">
           <MapPin className="h-5 w-5" aria-hidden="true" />
           {h.location}
@@ -80,8 +82,8 @@ export default function HomePage({ params }: { params: { lang: string } }) {
           {tiles.map((t) => (
             <li key={t.href} className="card overflow-hidden shadow-sm">
               <Link href={t.href} className="group block">
-                <div className="relative aspect-[16/9] bg-soft">
-                  <Img src={t.img} alt="" fill sizes="(min-width:1024px) 300px, 50vw" className="object-cover" />
+                <div className="relative aspect-[16/9] bg-white">
+                  <Img src={t.img} alt="" fill sizes="(min-width:1024px) 300px, 50vw" className="object-contain p-1" />
                 </div>
                 <div className="flex items-center justify-between gap-2 p-4">
                   <div>
@@ -114,7 +116,7 @@ export default function HomePage({ params }: { params: { lang: string } }) {
       <VehicleSection title={dict.sections.luxuryTitle} sub={dict.sections.luxurySub} vehicles={getByCategory('luxury').slice(0, 4)} locale={locale} labels={labels} viewAllHref={p('luxury-cars')} viewAllLabel={dict.common.viewAll} />
       <VehicleSection title={dict.sections.touristTitle} sub={dict.sections.touristSub} vehicles={getByCategory('van')} locale={locale} labels={labels} viewAllHref={p('tourist-transport')} viewAllLabel={dict.common.viewAll} cols={3} />
 
-      <PromoBanner title={h.promoTitle} text={h.promoText} image="/images/hero/marrakech.svg">
+      <PromoBanner title={h.promoTitle} text={h.promoText} image="/images/hero/saidcars-marrakech.webp">
         <Link href={p('about')} className="btn-black !px-6">
           {dict.common.learnMore}
           <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />

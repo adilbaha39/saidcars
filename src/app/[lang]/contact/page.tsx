@@ -8,6 +8,7 @@ import { makeLabels } from '@/lib/labels';
 import { breadcrumbSchema } from '@/lib/schema';
 import { getAllVehicles, vehicleName } from '@/lib/vehicles';
 import { Hero } from '@/components/Hero';
+import { heroImageFor } from '@/lib/hero';
 import { Img } from '@/components/Img';
 import { JsonLd } from '@/components/JsonLd';
 import { WhatsAppButton } from '@/components/WhatsAppButton';
@@ -34,7 +35,7 @@ export default function ContactPage({ params }: { params: { lang: string } }) {
   return (
     <>
       <JsonLd data={breadcrumbSchema([{ name: dict.common.home, path: '' }, { name: c.title, path: 'contact' }], locale)} />
-      <Hero image="/images/hero/hero-black.svg" imageAlt="SAIDCARS" className="lg:min-h-[330px]">
+      <Hero image={heroImageFor(locale)} imageAlt="SAIDCARS" className="lg:min-h-[330px]">
         <p className="flex items-center gap-3 text-sm font-bold tracking-wide">{c.eyebrow}<span aria-hidden="true" className="hidden h-px w-24 bg-ink/50 sm:block" /></p>
         <h1 className="h-title mt-2">{c.title}</h1>
         <p className="mt-4 max-w-md text-base text-body sm:text-lg">{c.sub}</p>
@@ -62,7 +63,7 @@ export default function ContactPage({ params }: { params: { lang: string } }) {
       <section className="container-x mt-8 grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
         <div>
           <div className="relative aspect-[16/8] overflow-hidden rounded-2xl">
-            <Img src="/images/hero/marrakech.svg" alt="Marrakech" fill sizes="(min-width:1024px) 500px, 100vw" className="object-cover" />
+            <Img src="/images/hero/saidcars-marrakech-contact.webp" alt="Marrakech" fill sizes="(min-width:1024px) 500px, 100vw" className="object-cover" />
             <p className="absolute inset-x-0 bottom-0 flex items-center gap-2 bg-black/60 px-4 py-3 text-sm font-semibold text-white"><MapPin className="h-4 w-4" aria-hidden="true" />{c.imageCaption}</p>
           </div>
           <h2 className="mt-6 text-2xl font-bold">{c.whyTitle}</h2>

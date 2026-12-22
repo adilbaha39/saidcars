@@ -6,6 +6,7 @@ import { buildWhatsAppUrl } from '@/lib/whatsapp';
 import { breadcrumbSchema } from '@/lib/schema';
 import { getRentalCars } from '@/lib/vehicles';
 import { Hero } from '@/components/Hero';
+import { heroImageFor } from '@/lib/hero';
 import { CarsExplorer } from '@/components/CarsExplorer';
 import { toCardData } from '@/components/cardData';
 import { TrustStrip } from '@/components/TrustStrip';
@@ -25,7 +26,7 @@ export default function CarsPage({ params }: { params: { lang: string } }) {
   return (
     <>
       <JsonLd data={breadcrumbSchema([{ name: dict.common.home, path: '' }, { name: c.title, path: 'cars' }], locale)} />
-      <Hero image="/images/hero/hero-black.svg" imageAlt="SAIDCARS" className="lg:min-h-[260px]">
+      <Hero image={heroImageFor(locale)} imageAlt="SAIDCARS" className="lg:min-h-[260px]">
         <p className="flex items-center gap-3 text-sm font-bold tracking-wide">
           {c.eyebrow}
           <span aria-hidden="true" className="hidden h-px w-24 bg-ink/50 sm:block" />

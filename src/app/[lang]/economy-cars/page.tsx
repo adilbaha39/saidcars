@@ -8,6 +8,7 @@ import { makeLabels } from '@/lib/labels';
 import { breadcrumbSchema } from '@/lib/schema';
 import { getByCategory } from '@/lib/vehicles';
 import { Hero } from '@/components/Hero';
+import { heroImageFor } from '@/lib/hero';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { InlineChecks } from '@/components/CheckList';
 import { SearchBar } from '@/components/SearchBar';
@@ -31,7 +32,7 @@ export default function EconomyPage({ params }: { params: { lang: string } }) {
   return (
     <>
       <JsonLd data={breadcrumbSchema([{ name: dict.common.home, path: '' }, { name: dict.nav.cars, path: 'cars' }, { name: e.title, path: 'economy-cars' }], locale)} />
-      <Hero image="/images/hero/hero-white.svg" imageAlt={e.title} className="lg:min-h-[340px]">
+      <Hero image={heroImageFor(locale)} imageAlt={e.title} className="lg:min-h-[340px]">
         <Breadcrumbs homeHref={p('')} homeLabel={dict.common.home} label={dict.common.breadcrumb} items={[{ label: dict.nav.cars, href: p('cars') }, { label: e.title }]} />
         <h1 className="h-title mt-5">{e.title}</h1>
         <p className="mt-4 max-w-md text-lg font-medium">{e.sub}</p>

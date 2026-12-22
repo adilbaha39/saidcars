@@ -15,7 +15,7 @@ export function organizationSchema(locale: Locale) {
     inLanguage: locale,
     email: siteConfig.email,
     ...(siteConfig.whatsappNumber !== '212000000000' ? { telephone: `+${siteConfig.whatsappNumber}` } : {}),
-    image: absoluteUrl('/images/hero/hero-black.svg'),
+    image: absoluteUrl('/images/hero/saidcars-hero-ltr.webp'),
     openingHoursSpecification: {
       '@type': 'OpeningHoursSpecification',
       dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],

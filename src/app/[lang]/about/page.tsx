@@ -7,6 +7,7 @@ import { localePath } from '@/lib/format';
 
 import { breadcrumbSchema } from '@/lib/schema';
 import { Hero } from '@/components/Hero';
+import { heroImageFor } from '@/lib/hero';
 import { Img } from '@/components/Img';
 import { JsonLd } from '@/components/JsonLd';
 import { WhatsAppButton } from '@/components/WhatsAppButton';
@@ -27,7 +28,7 @@ export default function AboutPage({ params }: { params: { lang: string } }) {
   return (
     <>
       <JsonLd data={breadcrumbSchema([{ name: dict.common.home, path: '' }, { name: a.title, path: 'about' }], locale)} />
-      <Hero image="/images/hero/hero-black.svg" imageAlt="SAIDCARS" className="lg:min-h-[260px]">
+      <Hero image={heroImageFor(locale)} imageAlt="SAIDCARS" className="lg:min-h-[260px]">
         <p className="flex items-center gap-3 text-sm font-bold tracking-wide">{a.eyebrow}<span aria-hidden="true" className="hidden h-px w-24 bg-ink/50 sm:block" /></p>
         <h1 className="h-title mt-2">{a.title}</h1>
         <p className="mt-4 max-w-md text-lg text-body">{a.sub}</p>
@@ -77,7 +78,7 @@ export default function AboutPage({ params }: { params: { lang: string } }) {
 
       <section className="container-x mt-10 grid items-center gap-8 lg:grid-cols-[1fr_1.1fr]">
         <div className="relative aspect-[16/10] overflow-hidden rounded-2xl">
-          <Img src="/images/vehicles/placeholder-2.svg" alt="" fill sizes="(min-width:1024px) 560px, 100vw" className="object-cover" />
+          <Img src="/images/hero/saidcars-marrakech-about.webp" alt="" fill sizes="(min-width:1024px) 560px, 100vw" className="object-cover" />
         </div>
         <div>
           <p className="flex items-center gap-3 text-sm font-bold tracking-wide">{a.missionEyebrow}<span aria-hidden="true" className="hidden h-px w-24 bg-ink/50 sm:block" /></p>

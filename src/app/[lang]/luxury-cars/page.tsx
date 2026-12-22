@@ -7,6 +7,7 @@ import { makeLabels } from '@/lib/labels';
 import { breadcrumbSchema } from '@/lib/schema';
 import { getByCategory } from '@/lib/vehicles';
 import { Hero } from '@/components/Hero';
+import { heroImageFor } from '@/lib/hero';
 import { InlineChecks } from '@/components/CheckList';
 import { SearchBar } from '@/components/SearchBar';
 import { VehicleCard } from '@/components/VehicleCard';
@@ -31,7 +32,7 @@ export default function LuxuryPage({ params }: { params: { lang: string } }) {
   return (
     <>
       <JsonLd data={breadcrumbSchema([{ name: dict.common.home, path: '' }, { name: dict.nav.cars, path: 'cars' }, { name: l.title, path: 'luxury-cars' }], locale)} />
-      <Hero image="/images/hero/hero-black.svg" imageAlt={l.title} className="lg:min-h-[340px]">
+      <Hero image={heroImageFor(locale)} imageAlt={l.title} className="lg:min-h-[340px]">
         <p className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-3 py-1.5 text-sm font-semibold">
           <Gem className="h-4 w-4" aria-hidden="true" />{l.badge}
         </p>

@@ -23,7 +23,7 @@ interface MetaInput {
 
 export function buildMetadata({ locale, path = '', title, description, image }: MetaInput): Metadata {
   const url = absoluteUrl(localePath(locale, path));
-  const img = absoluteUrl(image ?? '/images/hero/hero-black.svg');
+  const img = absoluteUrl(image ?? '/images/hero/saidcars-hero-ltr.webp');
   return {
     title,
     description,
