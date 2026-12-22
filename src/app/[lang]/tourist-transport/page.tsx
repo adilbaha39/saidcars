@@ -48,7 +48,7 @@ export default function TouristPage({ params }: { params: { lang: string } }) {
         action={p('contact')}
         typeLabel={dict.searchBar.vehicleType}
         typeOptions={[{ value: 'van', label: dict.categories.van }]}
-        typeIcon={Bus}
+        typeIcon="bus"
         defaultType="van"
         pickupLabel={dict.searchBar.pickupDate}
         returnLabel={dict.searchBar.returnDate}

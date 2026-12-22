@@ -1,8 +1,7 @@
 'use client';
 import { useRouter } from 'next/navigation';
 import { useState, type FormEvent } from 'react';
-import { Calendar, Car, ChevronDown, MapPin, Search } from 'lucide-react';
-import type { LucideIcon } from 'lucide-react';
+import { Bus, Calendar, Car, ChevronDown, MapPin, Search } from 'lucide-react';
 import { todayISO } from '@/lib/validation';
 
 interface Option { value: string; label: string }
@@ -12,7 +11,7 @@ interface Props {
   action: string;
   typeLabel: string;
   typeOptions: Option[];
-  typeIcon?: LucideIcon;
+  typeIcon?: 'car' | 'bus';
   defaultType?: string;
   pickupLabel: string;
   returnLabel: string;
@@ -21,8 +20,9 @@ interface Props {
   submitLabel: string;
 }
 
-export function SearchBar({ action, typeLabel, typeOptions, typeIcon: TypeIcon = Car, defaultType = '', pickupLabel, returnLabel, locationLabel, locationOptions, submitLabel }: Props) {
+export function SearchBar({ action, typeLabel, typeOptions, typeIcon = 'car', defaultType = '', pickupLabel, returnLabel, locationLabel, locationOptions, submitLabel }: Props) {
   const router = useRouter();
+  const TypeIcon = typeIcon === 'bus' ? Bus : Car;
   const [type, setType] = useState(defaultType);
   const [pickup, setPickup] = useState('');
   const [ret, setRet] = useState('');
