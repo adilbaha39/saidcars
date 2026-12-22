@@ -21,7 +21,7 @@ export const viewport: Viewport = { width: 'device-width', initialScale: 1, them
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   applicationName: siteConfig.name,
-  icons: { icon: '/favicon.svg' },
+  icons: { icon: [{ url: '/favicon.png', type: 'image/png', sizes: '256x256' }] },
 };
 
 export function generateStaticParams() {

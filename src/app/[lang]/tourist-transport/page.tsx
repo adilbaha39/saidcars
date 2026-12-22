@@ -90,7 +90,7 @@ export default function TouristPage({ params }: { params: { lang: string } }) {
       <section className="container-x mt-12">
         <div className="card overflow-hidden lg:grid lg:grid-cols-[1fr_1.1fr]">
           <div className="relative aspect-[16/10] lg:aspect-auto">
-            <Img src="/images/hero/marrakech.svg" alt="" fill sizes="(min-width:1024px) 45vw, 100vw" className="object-cover" />
+            <Img src="/images/hero/saidcars-kasbah.webp" alt="" fill sizes="(min-width:1024px) 45vw, 100vw" className="object-cover" />
           </div>
           <div className="p-6 sm:p-8">
             <h2 className="text-2xl font-bold">{t.destTitle}</h2>

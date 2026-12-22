@@ -11,17 +11,17 @@ const fr = {
         "Comparez les prix de location voiture à Marrakech : voitures économiques et de luxe, tarif par jour, boîte manuelle ou automatique. Réservation par WhatsApp.",
     },
     about: {
-      title: 'À propos de SAIDCARS | Agence de location de voitures à Marrakech',
+      title: 'Agence de location de voitures à Marrakech',
       description:
         'Découvrez SAIDCARS, agence de location de voitures et de transport touristique à Marrakech. Notre mission : un service fiable, simple et flexible.',
     },
     contact: {
-      title: 'Contact et réservation | Location voiture Marrakech',
+      title: 'Réservation voiture Marrakech',
       description:
         'Contactez SAIDCARS ou envoyez votre demande de réservation par WhatsApp : dates, type de voiture et lieu de prise en charge à Marrakech.',
     },
     economy: {
-      title: 'Location voiture pas chère à Marrakech | Voitures économiques',
+      title: 'Location voiture pas chère à Marrakech',
       description:
         'Louez une voiture économique à Marrakech : citadines fiables et abordables, idéales pour la ville. Tarifs par jour et réservation par WhatsApp.',
     },
@@ -31,7 +31,7 @@ const fr = {
         'Location de voitures de luxe à Marrakech : berlines et SUV haut de gamme pour un séjour d’exception. Réservation par WhatsApp.',
     },
     tourist: {
-      title: 'Transport touristique à Marrakech | Minibus et vans',
+      title: 'Transport touristique à Marrakech',
       description:
         'Transport touristique à Marrakech : minibus et vans pour groupes, transferts aéroport et excursions sur mesure. Réservation par WhatsApp.',
     },
@@ -380,7 +380,7 @@ const fr = {
     p1: 'SAIDCARS est une agence de location de voitures et de transport touristique basée à Marrakech. Nous proposons un service simple et flexible, avec une réservation directe par WhatsApp.',
     p2: 'Que vous soyez touriste, voyageur d’affaires ou résident, notre flotte économique, de luxe et de transport touristique vous permet d’explorer Marrakech et ses environs en toute liberté.',
     cta: 'Découvrir notre flotte',
-    imageCaption: 'Marrakech en toute liberté',
+    imageCaption: 'Louez votre voiture à Marrakech en toute simplicité',
     cards: [
       { t: 'Confiance & Sécurité', s: 'Votre sécurité est notre priorité' },
       { t: 'Service Client', s: 'Une équipe à votre écoute' },
@@ -566,8 +566,9 @@ const fr = {
     termsTitle: 'Conditions générales',
     terms: [
       'Les prix et disponibilités affichés sur le site sont indicatifs. Une réservation n’est confirmée que par SAIDCARS, après échange via WhatsApp.',
-      'Les conditions complètes de location (permis, caution, assurance, kilométrage, âge minimum) sont communiquées avant la confirmation.',
-      'Version provisoire : à remplacer par les conditions générales définitives de SAIDCARS.',
+      'Profil conducteur : âge minimum 24 ans, permis de conduire valide. Les étrangers sont acceptés sans permis international, le passeport suffit.',
+      'Tarifs et paiement : paiement en espèces ou par carte bancaire. Kilométrage : 200 km par jour inclus, les kilomètres supplémentaires sont facturés. Aucune caution ni dépôt. Tarif été (juillet-août) et jours fériés : +100 DH par jour.',
+      'Assurance et livraison : assurance tous risques incluse. Livraison à l’aéroport de Marrakech gratuite. Livraison dans les autres villes en supplément. Disponibilité 7j/7, 24h/24.',
     ],
     siteMapTitle: 'Plan du site',
     notFoundTitle: 'Page introuvable',

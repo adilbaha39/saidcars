@@ -13,8 +13,8 @@ export const siteConfig = {
   phoneDisplay: env(process.env.NEXT_PUBLIC_PHONE_DISPLAY, '+212 725-950908'),
   email: env(process.env.NEXT_PUBLIC_CONTACT_EMAIL, 'contactsaidcars@gmail.com'),
   social: {
-    facebook: env(process.env.NEXT_PUBLIC_FACEBOOK_URL, ''),
-    instagram: env(process.env.NEXT_PUBLIC_INSTAGRAM_URL, ''),
+    facebook: env(process.env.NEXT_PUBLIC_FACEBOOK_URL, 'https://www.facebook.com/shrconstruction.95'),
+    instagram: env(process.env.NEXT_PUBLIC_INSTAGRAM_URL, 'https://www.instagram.com/said_benmars'),
     youtube: env(process.env.NEXT_PUBLIC_YOUTUBE_URL, ''),
     tiktok: env(process.env.NEXT_PUBLIC_TIKTOK_URL, ''),
   },

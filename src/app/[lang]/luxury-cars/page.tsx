@@ -87,7 +87,7 @@ export default function LuxuryPage({ params }: { params: { lang: string } }) {
 
       <section className="container-x mt-12">
         <div className="relative overflow-hidden rounded-2xl bg-ink text-white">
-          <Img src="/images/hero/marrakech.svg" alt="" fill sizes="100vw" className="object-cover opacity-60" />
+          <Img src="/images/hero/saidcars-marrakech.webp" alt="" fill sizes="100vw" className="object-cover opacity-60" />
           <div className="relative flex flex-col items-center gap-4 px-6 py-10 text-center">
             <p className="max-w-xl text-xl font-bold sm:text-2xl">{l.banner}</p>
             <WhatsAppButton message={dict.wa.generic} label={l.cta} arrow size="lg" />

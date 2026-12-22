@@ -13,17 +13,17 @@ const en: Dictionary = {
         "Compare car rental prices in Marrakech: economy and luxury cars, daily rates, manual or automatic gearbox. Book by WhatsApp.",
     },
     about: {
-      title: 'About SAIDCARS | Car Rental Agency in Marrakech',
+      title: 'Car Rental Agency in Marrakech',
       description:
         'Meet SAIDCARS, a car rental and tourist transportation company in Marrakech. Our mission: a reliable, simple and flexible service.',
     },
     contact: {
-      title: 'Contact & Booking | Car Rental Marrakech',
+      title: 'Book Car Rental Marrakech',
       description:
         'Contact SAIDCARS or send your booking request by WhatsApp: dates, car type and pickup location in Marrakech.',
     },
     economy: {
-      title: 'Cheap Car Rental in Marrakech | Economy Cars',
+      title: 'Cheap Car Rental in Marrakech',
       description:
         'Rent an economy car in Marrakech: reliable, affordable city cars. Daily rates and booking by WhatsApp.',
     },
@@ -33,7 +33,7 @@ const en: Dictionary = {
         'Luxury car rental in Marrakech: premium sedans and SUVs for an exceptional stay. Book by WhatsApp.',
     },
     tourist: {
-      title: 'Tourist Transportation in Marrakech | Minibuses & Vans',
+      title: 'Tourist Transportation in Marrakech',
       description:
         'Tourist transportation in Marrakech: minibuses and vans for groups, airport transfers and tailor-made excursions. Book by WhatsApp.',
     },
@@ -382,7 +382,7 @@ const en: Dictionary = {
     p1: 'SAIDCARS is a car rental and tourist transportation company based in Marrakech. We offer a simple, flexible service with direct booking by WhatsApp.',
     p2: 'Whether you are a tourist, a business traveler or a resident, our economy, luxury and tourist transportation fleet lets you explore Marrakech and its surroundings in complete freedom.',
     cta: 'Discover our fleet',
-    imageCaption: 'Marrakech, in complete freedom',
+    imageCaption: 'Rent your car in Marrakech with ease',
     cards: [
       { t: 'Trust & Safety', s: 'Your safety is our priority' },
       { t: 'Customer Service', s: 'A team that listens' },
@@ -568,8 +568,9 @@ const en: Dictionary = {
     termsTitle: 'Terms & conditions',
     terms: [
       'Prices and availability shown on the website are indicative. A booking is only confirmed by SAIDCARS, after an exchange on WhatsApp.',
-      'Full rental conditions (license, deposit, insurance, mileage, minimum age) are shared before confirmation.',
-      'Provisional version: to be replaced with SAIDCARS’s final terms and conditions.',
+      'Driver profile: minimum age 24 years, valid driving licence. Foreign drivers are accepted without an international licence; a passport is sufficient.',
+      'Pricing and payment: payment in cash or by bank card. Mileage: 200 km per day included, extra kilometres are charged. No security deposit. Summer (July and August) and public holidays: +100 MAD per day.',
+      'Insurance and delivery: comprehensive insurance included. Free delivery to Marrakech airport. Delivery to other cities charged extra. Available 7 days a week, 24 hours a day.',
     ],
     siteMapTitle: 'Sitemap',
     notFoundTitle: 'Page not found',

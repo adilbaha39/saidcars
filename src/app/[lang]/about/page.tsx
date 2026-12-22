@@ -43,7 +43,7 @@ export default function AboutPage({ params }: { params: { lang: string } }) {
           <Link href={p('cars')} className="btn-black mt-6 !px-6">{a.cta}<ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" /></Link>
         </div>
         <div className="relative aspect-[16/9] overflow-hidden rounded-2xl">
-          <Img src="/images/hero/marrakech.svg" alt="Marrakech" fill sizes="(min-width:1024px) 600px, 100vw" className="object-cover" />
+          <Img src="/images/hero/saidcars-marrakech-about.webp" alt="Marrakech" fill sizes="(min-width:1024px) 600px, 100vw" className="object-cover" />
           <p className="absolute bottom-4 end-5 text-2xl font-bold italic text-white drop-shadow sm:text-3xl">{a.imageCaption}</p>
         </div>
       </section>
@@ -78,7 +78,7 @@ export default function AboutPage({ params }: { params: { lang: string } }) {
 
       <section className="container-x mt-10 grid items-center gap-8 lg:grid-cols-[1fr_1.1fr]">
         <div className="relative aspect-[16/10] overflow-hidden rounded-2xl">
-          <Img src="/images/hero/saidcars-marrakech-about.webp" alt="" fill sizes="(min-width:1024px) 560px, 100vw" className="object-cover" />
+          <Img src="/images/hero/saidcars-dashboard.webp" alt="" fill sizes="(min-width:1024px) 560px, 100vw" className="object-cover" />
         </div>
         <div>
           <p className="flex items-center gap-3 text-sm font-bold tracking-wide">{a.missionEyebrow}<span aria-hidden="true" className="hidden h-px w-24 bg-ink/50 sm:block" /></p>

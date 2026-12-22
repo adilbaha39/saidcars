@@ -38,7 +38,7 @@ Set `NEXT_PUBLIC_SITE_URL` to the production domain so canonical, hreflang and s
 ## Replacing demo content
 1. `src/data/vehicles.ts`: real models, prices, seats, availability. Optional per-language `content`.
 2. Photos: add files under `public/images/vehicles/<slug>/` and list them in `images`. Replace `public/images/hero/*.svg`
-   (hero-black, hero-white, hero-van, marrakech) with real photography (use .jpg/.webp: they are then optimized by next/image).
+   (saidcars-hero-ltr, saidcars-hero-ar, saidcars-marrakech*, hero-van, marrakech) with real photography (use .jpg/.webp: they are then optimized by next/image).
 3. Logo: `src/components/Logo.tsx` is a text/SVG approximation of the reference logo; swap in the real logo file.
 4. Text: `src/i18n/dictionaries/*.ts`.
 
