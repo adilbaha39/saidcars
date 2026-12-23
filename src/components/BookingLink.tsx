@@ -26,7 +26,7 @@ export function BookingLink({ wa, vehicleName, categoryLabel, className, childre
     pickupLocation: p.location,
   });
   return (
-    <a href={buildWhatsAppUrl(msg)} target="_blank" rel="noopener noreferrer" className={className} aria-label={ariaLabel}>
+    <a href={buildWhatsAppUrl(msg)} target="_blank" rel="noopener noreferrer" className={className} aria-label={ariaLabel} data-car={vehicleName}>
       {children}
     </a>
   );

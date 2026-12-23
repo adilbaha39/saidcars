@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import { track } from '@/lib/track';
 import { ArrowRight, Calendar, Car, MapPin, MessageSquare, Mail, User } from 'lucide-react';
 import type { WaLabels } from '@/lib/whatsapp';
 import { buildBookingMessage, buildWhatsAppUrl } from '@/lib/whatsapp';
@@ -59,6 +60,7 @@ export function ContactForm({ copy, wa, categories, vehicles, locations }: Props
       requestAnimationFrame(() => document.getElementById('form-errors')?.focus());
       return;
     }
+    track('form_submit', { form_name: 'booking', car_name: v.vehicle });
     const vehicleLabel = vehicles.find((x) => x.value === v.vehicle)?.label;
     const url = buildWhatsAppUrl(
       buildBookingMessage(wa, {

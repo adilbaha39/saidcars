@@ -12,6 +12,10 @@ export const siteConfig = {
   /** Phone number as displayed. Override via NEXT_PUBLIC_PHONE_DISPLAY. */
   phoneDisplay: env(process.env.NEXT_PUBLIC_PHONE_DISPLAY, '+212 725-950908'),
   email: env(process.env.NEXT_PUBLIC_CONTACT_EMAIL, 'contactsaidcars@gmail.com'),
+  /** Google Analytics 4 measurement ID (G-XXXXXXX). Empty = analytics off. */
+  gaId: env(process.env.NEXT_PUBLIC_GA_ID, ''),
+  /** Google Tag Manager container ID (GTM-XXXXXXX). Empty = GTM off. */
+  gtmId: env(process.env.NEXT_PUBLIC_GTM_ID, 'GTM-TV28RXFT'),
   social: {
     facebook: env(process.env.NEXT_PUBLIC_FACEBOOK_URL, 'https://www.facebook.com/shrconstruction.95'),
     instagram: env(process.env.NEXT_PUBLIC_INSTAGRAM_URL, 'https://www.instagram.com/said_benmars'),

@@ -12,6 +12,9 @@ import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { FloatingWhatsApp } from '@/components/FloatingWhatsApp';
 import { JsonLd } from '@/components/JsonLd';
+import { Analytics } from '@/components/Analytics';
+import { GoogleTagManager } from '@/components/GoogleTagManager';
+import { TrackClicks } from '@/components/TrackClicks';
 
 const montserrat = Montserrat({ subsets: ['latin', 'latin-ext'], variable: '--font-montserrat', display: 'swap' });
 const arabic = Noto_Sans_Arabic({ subsets: ['arabic'], variable: '--font-arabic', display: 'swap' });
@@ -37,6 +40,7 @@ export default function LocaleLayout({ children, params }: { children: ReactNode
   return (
     <html lang={locale} dir={localeDir[locale]} className={`${montserrat.variable} ${arabic.variable}`}>
       <body>
+        <GoogleTagManager />
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:start-2 focus:top-2 focus:z-[60] focus:rounded focus:bg-white focus:px-3 focus:py-2">
           {dict.common.skip}
         </a>
@@ -50,6 +54,8 @@ export default function LocaleLayout({ children, params }: { children: ReactNode
         <Footer locale={locale} dict={dict} />
         <FloatingWhatsApp message={dict.wa.generic} label={dict.common.whatsappFloat} />
         <JsonLd data={organizationSchema(locale)} />
+        <Analytics />
+        <TrackClicks />
       </body>
     </html>
   );

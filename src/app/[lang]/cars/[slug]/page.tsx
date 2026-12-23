@@ -1,3 +1,4 @@
+import { ViewCarEvent } from '@/components/ViewCarEvent';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -65,6 +66,7 @@ export default function VehiclePage({ params }: { params: { lang: string; slug: 
 
   return (
     <>
+      <ViewCarEvent name={name} slug={v.slug} category={v.category} />
       <JsonLd data={breadcrumbSchema([{ name: dict.common.home, path: '' }, { name: listLabel, path: listPath }, { name, path: `cars/${v.slug}` }], locale)} />
       <JsonLd data={vehicleSchema(v, name, content.description, locale)} />
 
