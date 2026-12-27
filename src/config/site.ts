@@ -13,7 +13,7 @@ export const siteConfig = {
   phoneDisplay: env(process.env.NEXT_PUBLIC_PHONE_DISPLAY, '+212 725-950908'),
   email: env(process.env.NEXT_PUBLIC_CONTACT_EMAIL, 'contactsaidcars@gmail.com'),
   /** Google Analytics 4 measurement ID (G-XXXXXXX). Empty = analytics off. */
-  gaId: env(process.env.NEXT_PUBLIC_GA_ID, ''),
+  gaId: env(process.env.NEXT_PUBLIC_GA_ID, 'G-TMRVN5RQCT'),
   /** Google Tag Manager container ID (GTM-XXXXXXX). Empty = GTM off. */
   gtmId: env(process.env.NEXT_PUBLIC_GTM_ID, 'GTM-TV28RXFT'),
   social: {
